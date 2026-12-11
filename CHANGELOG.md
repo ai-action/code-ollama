@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.53.20](https://github.com/ai-action/code-ollama/compare/v0.53.19...v0.53.20) (2026-12-11)
+
+
+### Build System
+
+* **deps:** bump @shikijs/cli from 4.6.0 to 4.6.1 ([#467](https://github.com/ai-action/code-ollama/issues/467)) ([a59d7b8](https://github.com/ai-action/code-ollama/commit/a59d7b822ec83190700d35b69880edc9740e321d))
+* **deps:** bump marked from 18.4.0 to 18.4.1 ([#470](https://github.com/ai-action/code-ollama/issues/470)) ([1d95112](https://github.com/ai-action/code-ollama/commit/1d9511259698c70a7621fdc308da65726cf2d8e5))
+
 ## [0.53.19](https://github.com/ai-action/code-ollama/compare/v0.53.18...v0.53.19) (2026-12-05)
 
 
