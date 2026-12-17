@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.53.22](https://github.com/ai-action/code-ollama/compare/v0.53.21...v0.53.22) (2026-12-17)
+
+
+### Build System
+
+* **deps:** bump @napi-rs/keyring from 2.1.2 to 2.1.3 ([#482](https://github.com/ai-action/code-ollama/issues/482)) ([265d3bc](https://github.com/ai-action/code-ollama/commit/265d3bc2709e4158a1b192793ca89ce5be1c06e5))
+
 ## [0.53.21](https://github.com/ai-action/code-ollama/compare/v0.53.20...v0.53.21) (2026-12-14)
 
 
