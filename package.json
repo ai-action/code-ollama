@@ -44,7 +44,7 @@
     "@napi-rs/keyring": "2.1.3",
     "@shikijs/cli": "4.6.1",
     "cac": "7.1.1",
-    "ignore": "7.0.17",
+    "ignore": "7.0.18",
     "ink": "8.0.0",
     "marked": "18.4.1",
     "marked-terminal": "8.0.2",
