@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.53.23](https://github.com/ai-action/code-ollama/compare/v0.53.22...v0.53.23) (2026-12-19)
+
+
+### Build System
+
+* **deps:** bump ignore from 7.0.17 to 7.0.18 ([#486](https://github.com/ai-action/code-ollama/issues/486)) ([3df4cd1](https://github.com/ai-action/code-ollama/commit/3df4cd13615f47f3bff0018b1107e828b9718426))
+* **deps:** bump marked from 18.4.1 to 18.4.2 ([#485](https://github.com/ai-action/code-ollama/issues/485)) ([ba5eab9](https://github.com/ai-action/code-ollama/commit/ba5eab993e11ec6c6d27841c04565aac1f27ac79))
+
 ## [0.53.22](https://github.com/ai-action/code-ollama/compare/v0.53.21...v0.53.22) (2026-12-17)
 
 
