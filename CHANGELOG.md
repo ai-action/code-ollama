@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.53.24](https://github.com/ai-action/code-ollama/compare/v0.53.23...v0.53.24) (2026-12-22)
+
+
+### Build System
+
+* **deps:** bump @modelcontextprotocol/sdk from 1.32.2 to 1.32.3 ([#490](https://github.com/ai-action/code-ollama/issues/490)) ([cf81df1](https://github.com/ai-action/code-ollama/commit/cf81df16c4397b9e0caf1466dcb7d1f1943ba001))
+
 ## [0.53.23](https://github.com/ai-action/code-ollama/compare/v0.53.22...v0.53.23) (2026-12-19)
 
 
