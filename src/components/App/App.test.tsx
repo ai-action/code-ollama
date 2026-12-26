@@ -125,7 +125,6 @@ vi.mock('@/components/Chat', () => ({
     onModeChange,
     sessionId,
   }: {
-    model: string;
     onCommand: (command: string) => void;
     onMessagesChange?: (messages: { role: string; content: string }[]) => void;
     onMessagesReplace?: (messages: { role: string; content: string }[]) => void;
@@ -138,7 +137,6 @@ vi.mock('@/components/Chat', () => ({
       promptEvalDurationNs: number;
       evalDurationNs: number;
     }) => void;
-    mode: string;
     onModeChange: (mode: string) => void;
     sessionId: string;
   }) => {
@@ -184,7 +182,6 @@ vi.mock('@/components/ModelManager', () => ({
     onSelect,
     onClose,
   }: {
-    currentModel: string;
     onSelect: (update: { model: string }) => void;
     onClose: () => void;
   }) => {
@@ -199,7 +196,6 @@ vi.mock('@/components/SearchSettings', () => ({
     onSave,
     onClose,
   }: {
-    currentUrl?: string;
     onSave: (update: { searxngBaseUrl?: string }) => void;
     onClose: () => void;
   }) => {
@@ -229,7 +225,6 @@ vi.mock('@/components/ThemeSettings', () => ({
     onPreview,
     onSave,
   }: {
-    currentTheme: string;
     onClose: () => void;
     onPreview: (themeId: string) => void;
     onSave: (themeId: string) => void;
@@ -274,9 +269,7 @@ vi.mock('@/components/SessionManager', () => ({
     onNew,
     onOpen,
   }: {
-    currentSessionId: string;
     error?: string;
-    sessions: { id: string }[];
     onClose: () => void;
     onDelete: (sessionId: string) => void;
     onNew: () => void;
