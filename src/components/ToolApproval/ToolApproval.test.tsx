@@ -15,7 +15,6 @@ vi.mock('@inkjs/ui', async () => {
       onChange,
     }: {
       options: { label: string; value: Decision }[];
-      defaultValue?: Decision;
       onChange?: (value: Decision) => void;
     }) => {
       mockOnChange.mockImplementation((value) => onChange?.(value));
