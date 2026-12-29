@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.53.26](https://github.com/ai-action/code-ollama/compare/v0.53.25...v0.53.26) (2026-12-29)
+
+
+### Build System
+
+* **deps:** bump marked-terminal from 8.0.3 to 8.0.4 ([#505](https://github.com/ai-action/code-ollama/issues/505)) ([c653e9d](https://github.com/ai-action/code-ollama/commit/c653e9debb003defe034de41d9381db1445f58b4))
+
 ## [0.53.25](https://github.com/ai-action/code-ollama/compare/v0.53.24...v0.53.25) (2026-12-26)
 
 
