@@ -41,6 +41,32 @@ describe('ModelSuggestions', () => {
     expect(onSelect).toHaveBeenCalledWith('granite4.1:8b');
   });
 
+  it('reports null highlight when suggestions clear', async () => {
+    const onHighlight = vi.fn();
+    const { rerender } = renderWithTheme(
+      <ModelSuggestions
+        catalog={MODELS.CATALOG}
+        input="qwen"
+        onHighlight={onHighlight}
+        onSelect={vi.fn()}
+      />,
+    );
+
+    await time.tick();
+    expect(onHighlight).toHaveBeenLastCalledWith('qwen2.5-coder:latest');
+
+    rerender(
+      <ModelSuggestions
+        catalog={MODELS.CATALOG}
+        input=""
+        onHighlight={onHighlight}
+        onSelect={vi.fn()}
+      />,
+    );
+    await time.tick();
+    expect(onHighlight).toHaveBeenLastCalledWith(null);
+  });
+
   it('returns empty options when input is empty or whitespace', () => {
     const { lastFrame: lastFrameEmpty } = renderWithTheme(
       <ModelSuggestions catalog={MODELS.CATALOG} input="" onSelect={vi.fn()} />,
