@@ -79,13 +79,14 @@ export function useSessionManager({
   const handleDeleteSession = useCallback((sessionId: string) => {
     session.deleteSession(sessionId);
 
-    setSession((current) => {
-      if (current.metadata.id !== sessionId) {
-        return current;
-      }
+    if (sessionRef.current.metadata.id !== sessionId) {
+      return false;
+    }
 
-      return session.createSession(modelRef.current);
-    });
+    const nextSession = session.createSession(modelRef.current);
+    setSession(nextSession);
+    screen.clear(nextSession.metadata.id);
+    return true;
   }, []);
 
   const handleMessagesChange = useCallback((messages: ollama.Message[]) => {

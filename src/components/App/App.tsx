@@ -284,8 +284,10 @@ export function App({ sessionId, initialScreen }: Props) {
           currentSessionId={activeSession.metadata.id}
           onClose={handleClose}
           onDelete={(sessionId) => {
-            handleDeleteSession(sessionId);
-            setScreen(SCREEN.SESSION_MANAGER);
+            const deletedActiveSession = handleDeleteSession(sessionId);
+            setScreen(
+              deletedActiveSession ? SCREEN.CHAT : SCREEN.SESSION_MANAGER,
+            );
           }}
           onNew={() => {
             handleCreateSession();

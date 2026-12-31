@@ -93,12 +93,10 @@ export function SessionManager({
 
       case View.Delete:
         return [
-          ...sessions
-            .filter(({ id }) => id !== currentSessionId)
-            .map((session) => ({
-              label: formatSessionLabel(session, maxLabelWidth),
-              value: `${ACTION.DELETE_PREFIX}${session.id}`,
-            })),
+          ...sessions.map((session) => ({
+            label: formatSessionLabel(session, maxLabelWidth),
+            value: `${ACTION.DELETE_PREFIX}${session.id}`,
+          })),
           OPTION.BACK,
         ];
 

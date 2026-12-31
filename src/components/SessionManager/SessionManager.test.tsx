@@ -394,22 +394,27 @@ describe('SessionManager', () => {
     expect(selectionState.options.map(({ value }) => value)).toContain('back');
   });
 
-  it('deletes the selected session in delete mode', () => {
+  it('deletes the selected session in delete mode including the active session', () => {
     const onDelete = vi.fn();
-    renderWithTheme(
+    const sessionManager = (
       <SessionManager
         currentSessionId="session-1"
         onClose={vi.fn()}
         onDelete={onDelete}
         onNew={vi.fn()}
         onOpen={vi.fn()}
-      />,
+      />
     );
+    const { rerender } = renderWithTheme(sessionManager);
 
     selectionState.onChange?.('delete-menu');
-    selectionState.onChange?.('delete:session-2');
+    rerender(sessionManager);
+    expect(selectionState.options.map(({ value }) => value)).toContain(
+      'delete:session-1',
+    );
+    selectionState.onChange?.('delete:session-1');
 
-    expect(onDelete).toHaveBeenCalledWith('session-2');
+    expect(onDelete).toHaveBeenCalledWith('session-1');
   });
 
   it('removes a deleted session from the delete options', () => {
