@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.54.0](https://github.com/ai-action/code-ollama/compare/v0.53.27...v0.54.0) (2026-12-31)
+
+
+### Features
+
+* **sessions:** allow deleting the active session ([#511](https://github.com/ai-action/code-ollama/issues/511)) ([00ef9d3](https://github.com/ai-action/code-ollama/commit/00ef9d31c111cb8ad31cc69dec621ec480b09472))
+
 ## [0.53.27](https://github.com/ai-action/code-ollama/compare/v0.53.26...v0.53.27) (2026-12-31)
 
 
