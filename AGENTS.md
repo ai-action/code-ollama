@@ -12,36 +12,43 @@ description: Expert TypeScript engineer for this Ollama coding agent
 
 ## Project
 
-- **Tech Stack:**
-  - ollama (AI SDK)
-  - @modelcontextprotocol/sdk 1 (MCP SDK)
-  - cac 7 (CLI framework)
-  - Ink 7, @inkjs/ui 2, React 19 (TUI framework)
-  - marked 15, marked-terminal 7 (Markdown rendering)
-  - @shikijs/cli 4 (syntax highlighting)
-  - TypeScript 6 (strict mode)
-  - Vite 8 (build tool)
-  - Vitest 4 (test runner)
-  - Node.js 24
-- **File Structure:**
-  - `src/` – code and colocated tests (`*.test.ts`, `*.test.tsx`)
+Tech Stack:
+
+- ollama (AI SDK)
+- @modelcontextprotocol/sdk 1 (MCP SDK)
+- cac 7 (CLI framework)
+- Ink 7, @inkjs/ui 2, React 19 (TUI framework)
+- marked 15, marked-terminal 7 (Markdown rendering)
+- @shikijs/cli 4 (syntax highlighting)
+- TypeScript 6 (strict mode)
+- Vite 8 (build tool)
+- Vitest 4 (test runner)
+- Node.js 26
+
+File Structure:
+
+- `src/` – code and colocated tests (`*.test.ts`, `*.test.tsx`)
 
 ## Commands
 
-- `npm run build` - build the CLI
-- `npm start` - run the CLI without building (via tsx)
-- `npm run clean` - remove generated artifacts
-- `npm run lint:fix` - auto-fix lint issues
-- `npm run lint:package` - validate the published package
-- `npm run lint:tsc` - run TypeScript checks
-- `npm run lint` - run ESLint
-- `npm run test:ci` - run tests with coverage in CI mode
-- `npm test` - run the full test suite once
+```sh
+npm run build        # build the CLI
+npm start            # run the CLI without building
+npm run clean        # remove generated artifacts
+npm run lint:fix     # auto-fix lint issues
+npm run lint:package # validate the published package
+npm run lint:tsc     # type check
+npm run lint         # run ESLint
+npm run test:ci      # run tests with coverage in CI mode
+npm test             # run the full test suite once
+```
 
 Single-test examples:
 
-- `npm test -- run src/cli.test.ts`
-- `npm test -- run -t "test name"`
+```sh
+npm test -- run src/cli.test.ts
+npm test -- run -t "test name"
+```
 
 ## Standards
 
@@ -55,8 +62,10 @@ Single-test examples:
 
 ## Verification
 
-- `npm run lint:fix`
-- `npm run build`
-- `npm run lint:tsc`
-- `npm run test:ci`
-- `npm run lint:package`
+```sh
+npm run lint:fix
+npm run build
+npm run lint:tsc
+npm run test:ci
+npm run lint:package
+```
