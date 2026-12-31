@@ -1,56 +1,35 @@
-import { Box, Static, Text } from 'ink';
-import { useEffect, useState } from 'react';
+import { Box, Text } from 'ink';
 
 import { Link } from '@/components/Link';
 import { PACKAGE } from '@/constants';
 import { useTheme } from '@/contexts';
-import { time, update } from '@/utils';
 
 interface Props {
-  onLoad: () => void;
+  latestVersion: string;
 }
 
 const RELEASES_URL = `https://github.com/ai-action/${PACKAGE.NAME}/releases`;
 
-export function UpdateBanner({ onLoad }: Props) {
+export function UpdateBanner({ latestVersion }: Props) {
   const theme = useTheme();
-  const [latestVersion, setLatestVersion] = useState<string | undefined>();
-
-  useEffect(() => {
-    void update
-      .checkForUpdate()
-      .then(setLatestVersion)
-      .finally(async () => {
-        await time.tick();
-        onLoad();
-      });
-  }, []);
-
-  if (!latestVersion) {
-    return null;
-  }
 
   return (
-    <Static items={[0]}>
-      {(key) => (
-        <Box key={key} borderStyle="bold" flexDirection="column" paddingX={1}>
-          <Text>
-            <Text italic>🚀 Update available! </Text>
-            <Text color={theme.colors.secondary}>{PACKAGE.VERSION}</Text> →{' '}
-            <Text color={theme.colors.secondary}>{latestVersion}</Text>
-          </Text>
+    <Box borderStyle="bold" flexDirection="column" paddingX={1}>
+      <Text>
+        <Text italic>🚀 Update available! </Text>
+        <Text color={theme.colors.secondary}>{PACKAGE.VERSION}</Text> →{' '}
+        <Text color={theme.colors.secondary}>{latestVersion}</Text>
+      </Text>
 
-          <Box marginBottom={1}>
-            <Text>
-              Run to update:{' '}
-              <Text color={theme.colors.command}>npm i -g {PACKAGE.NAME}</Text>
-            </Text>
-          </Box>
+      <Box marginBottom={1}>
+        <Text>
+          Run to update:{' '}
+          <Text color={theme.colors.command}>npm i -g {PACKAGE.NAME}</Text>
+        </Text>
+      </Box>
 
-          <Text>See release notes:</Text>
-          <Link href={RELEASES_URL} dimColor />
-        </Box>
-      )}
-    </Static>
+      <Text>See release notes:</Text>
+      <Link href={RELEASES_URL} dimColor />
+    </Box>
   );
 }

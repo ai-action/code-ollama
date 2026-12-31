@@ -1,5 +1,5 @@
-import { Box } from 'ink';
-import { useCallback, useEffect, useState } from 'react';
+import { Box, Static } from 'ink';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 
 import { Chat } from '@/components/Chat';
 import { Footer } from '@/components/Footer';
@@ -7,6 +7,7 @@ import { Header } from '@/components/Header';
 import { HostSettings } from '@/components/HostSettings';
 import { McpStatus } from '@/components/McpStatus';
 import { MemoryManager } from '@/components/MemoryManager';
+import { Message } from '@/components/Messages';
 import { ModelManager } from '@/components/ModelManager';
 import { SearchSettings } from '@/components/SearchSettings';
 import { SessionManager } from '@/components/SessionManager';
@@ -16,10 +17,15 @@ import { UpdateBanner } from '@/components/UpdateBanner';
 import { MODE, SCREEN, THEME, UI } from '@/constants';
 import { ThemeProvider } from '@/contexts';
 import type { Config, Mode, Screen } from '@/types';
-import { agents, config, ollama, session } from '@/utils';
+import { agents, config, ollama, session, time, update } from '@/utils';
 
 import { useScreenRouter, useSessionManager, useThemeSettings } from './hooks';
 import { ReadinessCheck, ReadinessState } from './ReadinessCheck';
+
+type StaticItem =
+  | { type: 'header' }
+  | { type: 'update'; version: string }
+  | { type: 'message'; message: ollama.Message; index: number };
 
 interface Props {
   sessionId?: string;
@@ -30,6 +36,7 @@ export function App({ sessionId, initialScreen }: Props) {
   const [appConfig, setConfig] = useState(() => config.loadConfig());
   const [mode, setMode] = useState<Mode>(MODE.SAFE);
   const [isLoaded, setIsLoaded] = useState(false);
+  const [latestVersion, setLatestVersion] = useState<string | undefined>();
   const [setupState, setSetupState] = useState<ReadinessState>(() =>
     appConfig.model ? ReadinessState.Ready : ReadinessState.MissingModelConfig,
   );
@@ -54,6 +61,44 @@ export function App({ sessionId, initialScreen }: Props) {
     model: appConfig.model ?? '',
     commandColor: THEME.getTheme(appConfig.theme).colors.command,
   });
+
+  useEffect(() => {
+    let isMounted = true;
+
+    void update
+      .checkForUpdate()
+      .then((version) => {
+        if (isMounted) {
+          setLatestVersion(version);
+        }
+      })
+      .finally(async () => {
+        await time.tick();
+        if (isMounted) {
+          setIsLoaded(true);
+        }
+      });
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  const staticItems = useMemo<StaticItem[]>(() => {
+    const items: StaticItem[] = [{ type: 'header' }];
+
+    if (isLoaded) {
+      if (latestVersion) {
+        items.push({ type: 'update', version: latestVersion });
+      }
+
+      for (const [index, message] of activeSession.messages.entries()) {
+        items.push({ type: 'message', message, index });
+      }
+    }
+
+    return items;
+  }, [activeSession.messages, isLoaded, latestVersion]);
 
   useEffect(() => {
     let isMounted = true;
@@ -290,6 +335,7 @@ export function App({ sessionId, initialScreen }: Props) {
             onModelCall={handleModelCall}
             mode={mode}
             onModeChange={setMode}
+            renderTranscript={false}
             sessionId={activeSession.metadata.id}
             stats={activeSession.stats}
             theme={activeTheme}
@@ -307,13 +353,25 @@ export function App({ sessionId, initialScreen }: Props) {
   return (
     <ThemeProvider theme={activeTheme}>
       <Box flexDirection="column">
-        <Header model={appConfig.model ?? ''} />
-
-        <UpdateBanner
-          onLoad={() => {
-            setIsLoaded(true);
+        <Static key={activeSession.metadata.id} items={staticItems}>
+          {(item) => {
+            switch (item.type) {
+              case 'header':
+                return <Header key="header" model={appConfig.model ?? ''} />;
+              case 'update':
+                return (
+                  <UpdateBanner key="update" latestVersion={item.version} />
+                );
+              case 'message':
+                return (
+                  <Message
+                    key={`message-${String(item.index)}`}
+                    message={item.message}
+                  />
+                );
+            }
           }}
-        />
+        </Static>
 
         {isLoaded && screenContent}
 

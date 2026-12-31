@@ -1,13 +1,5 @@
 import { PACKAGE } from '@/constants';
-import { time } from '@/utils';
 import { renderWithTheme } from '@/utils/testing';
-
-const checkForUpdate = vi.hoisted(() => vi.fn());
-
-vi.mock('@/utils', async () => ({
-  ...(await vi.importActual('@/utils')),
-  update: { checkForUpdate },
-}));
 
 import { UpdateBanner } from './UpdateBanner';
 
@@ -17,67 +9,26 @@ const newerVersion = [parts[0], parts[1], String(Number(parts[2]) + 1)].join(
 );
 
 describe('UpdateBanner', () => {
-  afterEach(() => {
-    checkForUpdate.mockReset();
-  });
-
-  it('renders nothing when no update is available', async () => {
-    checkForUpdate.mockResolvedValue(undefined);
-    const { lastFrame, rerender } = renderWithTheme(
-      <UpdateBanner onLoad={vi.fn()} />,
+  it('renders update available message with versions', () => {
+    const { lastFrame } = renderWithTheme(
+      <UpdateBanner latestVersion={newerVersion} />,
     );
-    await time.tick();
-    rerender(<UpdateBanner onLoad={vi.fn()} />);
-    expect(lastFrame()).toBe('');
-  });
-
-  it('calls onLoad after check resolves with no update', async () => {
-    checkForUpdate.mockResolvedValue(undefined);
-    const onLoad = vi.fn();
-    const { rerender } = renderWithTheme(<UpdateBanner onLoad={onLoad} />);
-    await time.tick(2);
-    rerender(<UpdateBanner onLoad={onLoad} />);
-    expect(onLoad).toHaveBeenCalledOnce();
-  });
-
-  it('calls onLoad after check resolves with a newer version', async () => {
-    checkForUpdate.mockResolvedValue(newerVersion);
-    const onLoad = vi.fn();
-    const { rerender } = renderWithTheme(<UpdateBanner onLoad={onLoad} />);
-    await time.tick(2);
-    rerender(<UpdateBanner onLoad={onLoad} />);
-    expect(onLoad).toHaveBeenCalledOnce();
-  });
-
-  it('renders update available message with versions', async () => {
-    checkForUpdate.mockResolvedValue(newerVersion);
-    const { lastFrame, rerender } = renderWithTheme(
-      <UpdateBanner onLoad={vi.fn()} />,
-    );
-    await time.tick();
-    rerender(<UpdateBanner onLoad={vi.fn()} />);
     expect(lastFrame()).toContain('🚀 Update available!');
     expect(lastFrame()).toContain(PACKAGE.VERSION);
     expect(lastFrame()).toContain(newerVersion);
   });
 
-  it('renders npm install command', async () => {
-    checkForUpdate.mockResolvedValue(newerVersion);
-    const { lastFrame, rerender } = renderWithTheme(
-      <UpdateBanner onLoad={vi.fn()} />,
+  it('renders npm install command', () => {
+    const { lastFrame } = renderWithTheme(
+      <UpdateBanner latestVersion={newerVersion} />,
     );
-    await time.tick();
-    rerender(<UpdateBanner onLoad={vi.fn()} />);
     expect(lastFrame()).toContain(`npm i -g ${PACKAGE.NAME}`);
   });
 
-  it('renders release notes URL', async () => {
-    checkForUpdate.mockResolvedValue(newerVersion);
-    const { lastFrame, rerender } = renderWithTheme(
-      <UpdateBanner onLoad={vi.fn()} />,
+  it('renders release notes URL', () => {
+    const { lastFrame } = renderWithTheme(
+      <UpdateBanner latestVersion={newerVersion} />,
     );
-    await time.tick();
-    rerender(<UpdateBanner onLoad={vi.fn()} />);
     expect(lastFrame()).toContain(
       `https://github.com/ai-action/${PACKAGE.NAME}/releases`,
     );

@@ -37,6 +37,7 @@ interface Props {
   onModelCall?: (stats: ollama.OllamaCallStats) => void;
   mode: Mode;
   onModeChange: (mode: Mode) => void;
+  renderTranscript?: boolean;
   sessionId: string;
   stats?: session.SessionStats;
   theme?: ThemeDefinition;
@@ -51,6 +52,7 @@ export function Chat({
   onModelCall,
   mode,
   onModeChange,
+  renderTranscript = true,
   sessionId,
   stats,
   theme = THEME.getTheme(),
@@ -422,6 +424,7 @@ export function Chat({
       <Messages
         messages={messages}
         isLoading={isLoading}
+        renderTranscript={renderTranscript}
         sessionId={sessionId}
         streamingMessage={streamingMessage}
       />
