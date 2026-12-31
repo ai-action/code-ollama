@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.53.27](https://github.com/ai-action/code-ollama/compare/v0.53.26...v0.53.27) (2026-12-31)
+
+
+### Bug Fixes
+
+* **tui:** fix disappearing prompts and responses with Ink 8 ([#509](https://github.com/ai-action/code-ollama/issues/509)) ([a77ec11](https://github.com/ai-action/code-ollama/commit/a77ec119b67b7ff970781cfc36d42058bc023977))
+
 ## [0.53.26](https://github.com/ai-action/code-ollama/compare/v0.53.25...v0.53.26) (2026-12-29)
 
 
