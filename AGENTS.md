@@ -1,7 +1,4 @@
----
-name: dev_agent
-description: Expert TypeScript engineer for this Ollama coding agent
----
+# AGENTS.md
 
 ## Persona
 
@@ -14,20 +11,29 @@ description: Expert TypeScript engineer for this Ollama coding agent
 
 Tech Stack:
 
-- ollama (AI SDK)
-- @modelcontextprotocol/sdk 1 (MCP SDK)
-- cac 7 (CLI framework)
-- Ink 7, @inkjs/ui 2, React 19 (TUI framework)
-- marked 15, marked-terminal 7 (Markdown rendering)
-- @shikijs/cli 4 (syntax highlighting)
-- TypeScript 6 (strict mode)
-- Vite 8 (build tool)
-- Vitest 4 (test runner)
-- Node.js 26
+- `ollama` (AI SDK)
+- `@modelcontextprotocol/sdk` (MCP SDK)
+- `cac` (CLI framework)
+- Ink 8, `@inkjs/ui`, React 19 (TUI framework)
+- `marked`, `marked-terminal` (Markdown rendering)
+- `@shikijs/cli` (syntax highlighting)
+- TypeScript (strict mode), Vite, Vitest, Node.js
 
 File Structure:
 
-- `src/` – code and colocated tests (`*.test.ts`, `*.test.tsx`)
+```text
+src/
+├── cli.ts      # CLI entrypoint
+├── tui.tsx     # TUI entrypoint
+├── components/ # Ink UI components (with index.ts barrels)
+├── constants/  # shared constants
+├── contexts/   # React contexts
+├── hooks/      # custom hooks
+├── types/      # shared TypeScript types
+└── utils/      # tools, MCP, Ollama, config, session, and terminal utilities
+```
+
+Colocated tests (`*.test.ts`, `*.test.tsx`) live alongside source files in `src/`.
 
 ## Commands
 
@@ -46,19 +52,19 @@ npm test             # run the full test suite once
 Single-test examples:
 
 ```sh
-npm test -- run src/cli.test.ts
-npm test -- run -t "test name"
+npm test -- src/cli.test.ts
+npm test -- -t "test name"
 ```
 
 ## Standards
 
-- TypeScript is `strict`; avoid implicit `any`
+- Strict mode; avoid implicit `any`
 - Use barrel files (`index.ts`) to consolidate related exports
 - Use `ink-testing-library` in tests and avoid `act()`
 - For Ink keyboard interaction tests, avoid mocking `ink` low-level input hooks and prefer `render(...).stdin.write(...)`
 - Use `// v8 ignore` in tests to exclude unreachable entrypoint guards; use `vi.hoisted()` for mock variables accessed by `vi.mock()` hoisted scopes
-- Use Conventional Commits (`type(scope): description`) with bullet points in the body
-- Create PR with `.github/PULL_REQUEST_TEMPLATE.md` as a reference
+- Commit with Conventional Commits: `type(scope): description`
+- Create PR with `.github/PULL_REQUEST_TEMPLATE.md`
 
 ## Verification
 
