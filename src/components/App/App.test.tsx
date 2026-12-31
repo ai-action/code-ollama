@@ -884,8 +884,8 @@ describe('App', () => {
     expect(lastFrame()).toContain('session:session-1');
   });
 
-  it('deletes a selected session', async () => {
-    const { rerender } = await renderApp();
+  it('deletes the active session and starts a new one', async () => {
+    const { lastFrame, rerender } = await renderApp();
     capturedCallbacks.onCommand?.('/sessions');
     rerender(<App />);
     await time.tick();
@@ -895,6 +895,9 @@ describe('App', () => {
     await time.tick();
 
     expect(deleteSession).toHaveBeenCalledWith('session-0');
+    expect(clearScreen).toHaveBeenCalledWith('session-1');
+    expect(lastFrame()).toContain('session:session-1');
+    expect(lastFrame()).not.toContain('SessionManager');
   });
 
   it('keeps the active session when deleting a different saved session', async () => {
