@@ -12,6 +12,7 @@ interface Props {
   isLoading: boolean;
   sessionId: string;
   streamingMessage?: OllamaMessage | null;
+  renderTranscript?: boolean;
 }
 
 export function Messages({
@@ -19,6 +20,7 @@ export function Messages({
   isLoading,
   sessionId,
   streamingMessage,
+  renderTranscript = true,
 }: Props) {
   const transcriptMessages = messages.filter(
     ({ content }) => content !== TURN_ABORTED_MESSAGE,
@@ -26,9 +28,11 @@ export function Messages({
 
   return (
     <>
-      <Static key={sessionId} items={transcriptMessages}>
-        {(message, index) => <Message key={index} message={message} />}
-      </Static>
+      {renderTranscript && (
+        <Static key={sessionId} items={transcriptMessages}>
+          {(message, index) => <Message key={index} message={message} />}
+        </Static>
+      )}
 
       {streamingMessage && <Message isStreaming message={streamingMessage} />}
 

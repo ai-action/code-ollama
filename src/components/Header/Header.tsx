@@ -1,6 +1,6 @@
 import { homedir } from 'node:os';
 
-import { Box, Static, Text } from 'ink';
+import { Box, Text } from 'ink';
 
 import { PACKAGE, UI } from '@/constants';
 import { useTheme } from '@/contexts';
@@ -20,37 +20,33 @@ export function Header({ model }: Props) {
   const modelLabel = model || 'not configured';
 
   return (
-    <Static items={[0]}>
-      {(key) => (
-        <Box key={key} borderStyle="bold" flexDirection="column" paddingX={1}>
-          <Text>
-            <Text bold>{UI.HEADER_PREFIX}Code Ollama</Text>
-            <Text color={theme.colors.secondary} dimColor>
-              {' '}
-              (v{PACKAGE.VERSION})
-            </Text>
-          </Text>
+    <Box borderStyle="bold" flexDirection="column" paddingX={1}>
+      <Text>
+        <Text bold>{UI.HEADER_PREFIX}Code Ollama</Text>
+        <Text color={theme.colors.secondary} dimColor>
+          {' '}
+          (v{PACKAGE.VERSION})
+        </Text>
+      </Text>
 
-          <Box marginTop={1}>
-            <Text color={theme.colors.secondary} dimColor>
-              {'model:'.padEnd(11)}
-            </Text>
-            <Text>{modelLabel.padEnd(modelLabel.length + 3)}</Text>
-            <Text color={theme.colors.command}>/models</Text>
-            <Text color={theme.colors.secondary} dimColor>
-              {' '}
-              to manage
-            </Text>
-          </Box>
+      <Box marginTop={1}>
+        <Text color={theme.colors.secondary} dimColor>
+          {'model:'.padEnd(11)}
+        </Text>
+        <Text>{modelLabel.padEnd(modelLabel.length + 3)}</Text>
+        <Text color={theme.colors.command}>/models</Text>
+        <Text color={theme.colors.secondary} dimColor>
+          {' '}
+          to manage
+        </Text>
+      </Box>
 
-          <Box>
-            <Text color={theme.colors.secondary} dimColor>
-              {'directory:'.padEnd(11)}
-            </Text>
-            <Text>{directory}</Text>
-          </Box>
-        </Box>
-      )}
-    </Static>
+      <Box>
+        <Text color={theme.colors.secondary} dimColor>
+          {'directory:'.padEnd(11)}
+        </Text>
+        <Text>{directory}</Text>
+      </Box>
+    </Box>
   );
 }

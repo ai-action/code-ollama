@@ -1,6 +1,5 @@
 import { Text } from 'ink';
 import type { ComponentProps } from 'react';
-import { useEffect } from 'react';
 
 import { TURN_ABORTED_MESSAGE } from '@/components/Messages/constants';
 import { time } from '@/utils';
@@ -38,6 +37,7 @@ const loadHostConfig = vi.hoisted(() => vi.fn());
 const configureHost = vi.hoisted(() => vi.fn());
 const checkHealth = vi.hoisted(() => vi.fn());
 const listModels = vi.hoisted(() => vi.fn());
+const checkForUpdate = vi.hoisted(() => vi.fn());
 
 vi.mock('@/utils', async () => ({
   ...(await vi.importActual('@/utils')),
@@ -76,6 +76,9 @@ vi.mock('@/utils', async () => ({
   terminal: {
     color: colorTerminal,
     write: writeTerminal,
+  },
+  update: {
+    checkForUpdate,
   },
 }));
 
@@ -237,27 +240,28 @@ vi.mock('@/components/ThemeSettings', () => ({
 }));
 
 vi.mock('@/components/UpdateBanner', () => ({
-  UpdateBanner: ({ onLoad }: { onLoad: () => void }) => {
-    useEffect(() => {
-      void time.tick().then(() => {
-        onLoad();
-      });
-    }, [onLoad]);
-    return null;
-  },
+  UpdateBanner: ({ latestVersion }: { latestVersion: string }) => (
+    <Text>Update available: {latestVersion}</Text>
+  ),
 }));
 
 vi.mock('@/components/Footer', () => ({
   Footer: ({
     mode,
+    model,
     onToggleMode,
   }: {
     mode: string;
+    model: string;
     onToggleMode: () => void;
   }) => {
     capturedCallbacks.onToggleMode = onToggleMode;
     const modeLabel = mode.charAt(0).toUpperCase() + mode.slice(1);
-    return <Text>Mode: {modeLabel}</Text>;
+    return (
+      <Text>
+        Mode: {modeLabel} Model: {model}
+      </Text>
+    );
   },
 }));
 
@@ -367,8 +371,10 @@ describe('App', () => {
     });
     checkHealth.mockReset();
     listModels.mockReset();
+    checkForUpdate.mockReset();
     checkHealth.mockResolvedValue(true);
     listModels.mockResolvedValue(['gemma4']);
+    checkForUpdate.mockResolvedValue(undefined);
 
     let counter = 0;
     createSession.mockImplementation((model: string) => ({
@@ -1021,5 +1027,12 @@ describe('App', () => {
     rerender(<App />);
     await time.tick();
     expect(lastFrame()).toContain('Mode: Safe');
+  });
+
+  it('renders UpdateBanner when a newer version is available', async () => {
+    checkForUpdate.mockResolvedValue('9.9.9');
+    const { lastFrame } = await renderApp();
+
+    expect(lastFrame()).toContain('Update available: 9.9.9');
   });
 });
