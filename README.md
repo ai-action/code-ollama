@@ -60,13 +60,13 @@ code-ollama doctor
 Run a one-off prompt:
 
 ```sh
-code-ollama run gemma4 "Explain the package.json scripts"
+code-ollama run gemma4 "Summarize README.md"
 ```
 
 For non-interactive use in a workspace you trust, pass `--trust` to save the current directory as trusted and skip the confirmation prompt:
 
 ```sh
-code-ollama run --trust gemma4 "Explain the package.json scripts"
+code-ollama run --trust gemma4 "Summarize README.md"
 ```
 
 ## Documentation
